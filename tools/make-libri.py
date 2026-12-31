@@ -15,6 +15,9 @@ Produce:
 
 Rigenerare con:  python tools/make-libri.py
 Le pagine generate non vanno ritoccate a mano: si cambiano i due JSON e si rilancia.
+
+Se la copertina sorgente di un libro non e' su questo computer, copertine e card
+gia' pubblicate restano come sono: si rigenerano solo le pagine.
 """
 
 import json
@@ -86,8 +89,13 @@ def fuori_numero(libri):
 
 def copertine(l, t):
     """Due larghezze in webp: 320 per lo schermo normale, 640 per il retina."""
-    src = Image.open(t["copertina"]).convert("RGB")
     misure = {}
+    if not os.path.exists(t["copertina"]):
+        for w in (320, 640, 144):
+            with Image.open(os.path.join(RADICE, "libri/copertine/%s-%d.webp" % (l["slug"], w))) as img:
+                misure[w] = img.size
+        return None, misure
+    src = Image.open(t["copertina"]).convert("RGB")
     for w in (320, 640, 144):
         h = round(src.height * w / src.width)
         img = src.resize((w, h), Image.LANCZOS)
@@ -105,9 +113,14 @@ INCHIOSTRO = (38, 33, 30)
 MATTONE = (128, 36, 32)
 GRIGIO = (122, 112, 104)
 FONTS = r"C:\Windows\Fonts"
+# Fuori da Windows: Caladea, che ha le stesse misure del Cambria
+CALADEA = {"cambria.ttc": "Caladea-Regular.ttf", "cambriab.ttf": "Caladea-Bold.ttf",
+           "cambriai.ttf": "Caladea-Italic.ttf"}
 
 
 def font(nome, size):
+    if not os.path.isdir(FONTS):
+        return ImageFont.truetype(CALADEA[nome], size)
     return ImageFont.truetype(os.path.join(FONTS, nome), size)
 
 
@@ -200,8 +213,10 @@ def nodo_libro(l, t, completo=True):
     if l.get("kindle"):
         k = l["kindle"]
         ed = {"@type": "Book", "bookFormat": "https://schema.org/EBook",
-              "url": AMAZON + k["asin"], "datePublished": k["data"],
+              "url": AMAZON + k["asin"], "datePublished": k.get("data"),
               "identifier": {"@type": "PropertyValue", "propertyID": "ASIN", "value": k["asin"]}}
+        if not k.get("data"):
+            del ed["datePublished"]
         if k.get("pagine"):
             ed["numberOfPages"] = k["pagine"]
         edizioni.append(ed)
@@ -210,7 +225,7 @@ def nodo_libro(l, t, completo=True):
                      "url": AMAZON + c["asin"], "isbn": c["isbn"].replace("-", ""),
                      "numberOfPages": c["pagine"], "datePublished": c["data"]})
     n["workExample"] = edizioni
-    n["datePublished"] = min(x["datePublished"] for x in edizioni)
+    n["datePublished"] = min(x["datePublished"] for x in edizioni if "datePublished" in x)
     base = l.get("compagno_di") or l.get("aggiorna")
     if base:
         n["isBasedOn"] = {"@id": "%s/libri/%s#book" % (SITO, t["_slug_di"][base])}
@@ -321,7 +336,7 @@ def blocco_dati(l):
     pag = "%d nel cartaceo" % c["pagine"]
     righe.append(("Pagine", pag))
     righe.append(("Formato", c["formato"]))
-    righe.append(("Uscita", data_it(min(c["data"], k["data"]) if k else c["data"])))
+    righe.append(("Uscita", data_it(min(c["data"], k["data"]) if k and k.get("data") else c["data"])))
     righe.append(("ISBN", c["isbn"]))
     return "\n".join("          <dt>%s</dt><dd>%s</dd>" % (a, e(b)) for a, b in righe)
 
@@ -460,7 +475,8 @@ def blocco_nav(l, libri):
 
 
 # Titoletti interni agli estratti: nel libro sono intestazioni, sulla pagina diventano etichette
-ETICHETTE = {"prima", "dopo", "situazione iniziale", "lettura narratologica", "errore tipico", "chiusura"}
+ETICHETTE = {"prima", "dopo", "situazione iniziale", "lettura narratologica", "errore tipico", "chiusura",
+             "versione stereotipo", "versione archetipo (sovrano)"}
 
 
 def con_corsivi(testo):
@@ -711,7 +727,8 @@ def main():
     for l in libri:
         src, m = copertine(l, testi[l["key"]])
         misure[l["slug"]], sorgenti[l["slug"]] = m, src
-        card_og(l, src)
+        if src:
+            card_og(l, src)
     for l in libri:
         pagina(l, testi[l["key"]], libri, testi, misure)
         print("libri/%s.html" % l["slug"])

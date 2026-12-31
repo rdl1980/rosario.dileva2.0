@@ -1,5 +1,5 @@
 {
-  "_nota": "Dati verificati su amazon.it il 25 settembre 2026 (schede Kindle e cartaceo). Si aggiornano a mano: sono la fonte del generatore tools/make-libri.py.",
+  "_nota": "Dati verificati su amazon.it il 25 settembre 2026 (schede Kindle e cartaceo). Archetipi Narrativi Operativi: cartaceo letto il 26 novembre 2026, ASIN Kindle dalla libreria KDP (22 dicembre 2026), data e pagine Kindle da completare. Si aggiornano a mano: sono la fonte del generatore tools/make-libri.py.",
   "collana": {
     "asin": "B0GPM7S8NZ",
     "nome": "Officina della Narrazione",
@@ -113,6 +113,13 @@
       "sottotitolo": "Metodo, struttura e tecniche per creare storie d'amore irresistibili e indimenticabili",
       "kindle": { "asin": "B0GX312JNZ", "pagine": 141, "data": "2026-04-16" },
       "cartaceo": { "asin": "B0GXHH5GCY", "isbn": "979-8257515422", "pagine": 128, "data": "2026-04-15", "formato": "15,2 × 22,9 cm" }
+    },
+    {
+      "key": "arc", "vol": null, "slug": "archetipi-narrativi-operativi", "fase": "progettare",
+      "titolo": "Archetipi Narrativi Operativi",
+      "sottotitolo": "Il sistema pratico per scrivere personaggi, conflitti e storie che funzionano, senza teoria inutile",
+      "kindle": { "asin": "B0GZ97FSLV", "pagine": null, "data": null },
+      "cartaceo": { "asin": "B0GZBF64KY", "isbn": "979-8195206710", "pagine": 324, "data": "2026-05-01", "formato": "15,2 × 22,9 cm" }
     }
   ]
 }
