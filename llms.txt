@@ -1,6 +1,6 @@
 # Officina della Narrazione — manuali di scrittura di Rosario Di Leva
 
-> L'Officina della Narrazione è la collana di manuali di scrittura e narratologia di Rosario Di Leva: strumenti, metodo e strategia per scrittori contemporanei. Undici titoli numerati che coprono l'intero percorso di un romanzo, dall'idea alla pubblicazione (l'undicesimo e il quaderno di esercizi del primo volume), piu due titoli fuori numerazione: l'aggiornamento 2026 del primo volume e un manuale sul romance. Ogni libro ha una pagina propria sul sito. Il sito distribuisce gratuitamente il Kit di Revisione, diciassette schede operative in PDF compilabile.
+> L'Officina della Narrazione è la collana di manuali di scrittura e narratologia di Rosario Di Leva: strumenti, metodo e strategia per scrittori contemporanei. Undici titoli numerati che coprono l'intero percorso di un romanzo, dall'idea alla pubblicazione (l'undicesimo e il quaderno di esercizi del primo volume), piu tre titoli fuori numerazione: l'aggiornamento 2026 del primo volume, un manuale sul romance e uno sugli archetipi narrativi. Ogni libro ha una pagina propria sul sito. Il sito distribuisce gratuitamente il Kit di Revisione, diciassette schede operative in PDF compilabile.
 
 ## Che cos'è
 
@@ -41,6 +41,7 @@ Fuori dalla numerazione:
 
 - **Narratologia Essenziale, Aggiornamento 2026** - La nuova edizione del primo volume: protagonista, antagonista, conflitto, trama in sei fasi, ritmo e simboli. https://officina.rosariodileva.com/libri/narratologia-essenziale-2026
 - **Scrivere Romance che Fanno Battere il Cuore** - Chimica fra i personaggi, tensione romantica che cresce, conflitti emotivi e un finale che resta. https://officina.rosariodileva.com/libri/scrivere-romance
+- **Archetipi Narrativi Operativi** - Dodici schede archetipo e il sistema A.R.C.H.E. per capire perché un personaggio, un conflitto o una scena non funziona. https://officina.rosariodileva.com/libri/archetipi-narrativi-operativi
 <!-- /GENERATO:libri -->
 
 ## La collana su Amazon
